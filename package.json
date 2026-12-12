@@ -1,0 +1,10 @@
+{
+  "name": "robotics-simulations",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Local render tools for the manipulation and percussion experiments",
+  "dependencies": {
+    "esbuild": "0.25.11",
+    "playwright": "1.62.1"
+  }
+}

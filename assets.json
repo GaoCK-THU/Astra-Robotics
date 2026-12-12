@@ -1,0 +1,434 @@
+[
+  {
+    "case": "01_manipulation",
+    "chapter": "Travel bag",
+    "first_frame": 0,
+    "stop_exclusive": 523,
+    "fps": 30,
+    "reel_start_s": 8.0,
+    "preview_frame": 235,
+    "preview": "previews/01_0235.jpg",
+    "models": [
+      "exports/workcell_meshes/travel_bag_235.glb",
+      "exports/workcell_meshes/zipper_418.glb",
+      "exports/workcell_meshes/bag_only_510.glb",
+      "exports/workcell_meshes/vial_only_195.glb"
+    ],
+    "data": [
+      "exports/01_manipulation/01_travel.npz"
+    ],
+    "case_guide": "cases/01_manipulation/README.md"
+  },
+  {
+    "case": "01_manipulation",
+    "chapter": "Bottle opening and pouring",
+    "first_frame": 523,
+    "stop_exclusive": 1400,
+    "fps": 30,
+    "reel_start_s": 25.433333,
+    "preview_frame": 976,
+    "preview": "previews/02_0976.jpg",
+    "models": [
+      "exports/workcell_meshes/bottle_612.glb",
+      "exports/workcell_meshes/pour_976.glb",
+      "exports/workcell_meshes/bottle_only_1370.glb"
+    ],
+    "data": [
+      "exports/01_manipulation/02_bottle.npz",
+      "exports/fluids/README.md"
+    ],
+    "case_guide": "cases/01_manipulation/README.md"
+  },
+  {
+    "case": "01_manipulation",
+    "chapter": "Gantry service loop",
+    "first_frame": 1400,
+    "stop_exclusive": 1616,
+    "fps": 30,
+    "reel_start_s": 54.666667,
+    "preview_frame": 1518,
+    "preview": "previews/03_1518.jpg",
+    "models": [
+      "exports/workcell_meshes/gantry_1518.glb"
+    ],
+    "data": [
+      "exports/01_manipulation/03_gantry.npz"
+    ],
+    "case_guide": "cases/01_manipulation/README.md"
+  },
+  {
+    "case": "01_manipulation",
+    "chapter": "Cable routing",
+    "first_frame": 1616,
+    "stop_exclusive": 1862,
+    "fps": 30,
+    "reel_start_s": 61.866667,
+    "preview_frame": 1755,
+    "preview": "previews/04_1755.jpg",
+    "models": [
+      "exports/workcell_meshes/routing_1825.glb",
+      "exports/robot/panda.glb"
+    ],
+    "data": [
+      "exports/01_manipulation/04_routing.npz"
+    ],
+    "case_guide": "cases/01_manipulation/README.md"
+  },
+  {
+    "case": "01_manipulation",
+    "chapter": "Carbon-fiber cloth",
+    "first_frame": 1862,
+    "stop_exclusive": 2069,
+    "fps": 30,
+    "reel_start_s": 70.066667,
+    "preview_frame": 2000,
+    "preview": "previews/05_2000.jpg",
+    "models": [
+      "exports/workcell_meshes/cloth_a_1980.glb",
+      "exports/workcell_meshes/cloth_b_1980.glb"
+    ],
+    "data": [
+      "exports/01_manipulation/05_cloth_a.npz",
+      "exports/01_manipulation/05_cloth_b.npz"
+    ],
+    "case_guide": "cases/01_manipulation/README.md"
+  },
+  {
+    "case": "01_manipulation",
+    "chapter": "O-ring installation",
+    "first_frame": 2069,
+    "stop_exclusive": 2226,
+    "fps": 30,
+    "reel_start_s": 76.966667,
+    "preview_frame": 2184,
+    "preview": "previews/06_2184.jpg",
+    "models": [
+      "exports/workcell_meshes/ring_2120.glb"
+    ],
+    "data": [
+      "exports/01_manipulation/06_ring.npz"
+    ],
+    "case_guide": "cases/01_manipulation/README.md"
+  },
+  {
+    "case": "01_manipulation",
+    "chapter": "Coolant hose",
+    "first_frame": 2226,
+    "stop_exclusive": 2373,
+    "fps": 30,
+    "reel_start_s": 82.2,
+    "preview_frame": 2336,
+    "preview": "previews/07_2336.jpg",
+    "models": [
+      "exports/workcell_meshes/hose_a_2322.glb",
+      "exports/workcell_meshes/hose_b_2322.glb"
+    ],
+    "data": [
+      "exports/01_manipulation/07_hose_a.npz",
+      "exports/01_manipulation/07_hose_b.npz"
+    ],
+    "case_guide": "cases/01_manipulation/README.md"
+  },
+  {
+    "case": "01_manipulation",
+    "chapter": "Flat cable insertion",
+    "first_frame": 2373,
+    "stop_exclusive": 2528,
+    "fps": 30,
+    "reel_start_s": 87.1,
+    "preview_frame": 2436,
+    "preview": "previews/08_2436.jpg",
+    "models": [
+      "exports/workcell_meshes/connector_2436.glb"
+    ],
+    "data": [
+      "exports/01_manipulation/08_connector.npz"
+    ],
+    "case_guide": "cases/01_manipulation/README.md"
+  },
+  {
+    "case": "01_manipulation",
+    "chapter": "Zip-seal bag",
+    "first_frame": 2528,
+    "stop_exclusive": 2806,
+    "fps": 30,
+    "reel_start_s": 92.266667,
+    "preview_frame": 2675,
+    "preview": "previews/09_2675.jpg",
+    "models": [
+      "exports/workcell_meshes/zip_seal_2675.glb"
+    ],
+    "data": [
+      "exports/01_manipulation/09_seal.npz"
+    ],
+    "case_guide": "cases/01_manipulation/README.md"
+  },
+  {
+    "case": "02_percussion",
+    "chapter": "Contact excitation",
+    "first_frame": 0,
+    "stop_exclusive": 240,
+    "fps": 60,
+    "reel_start_s": 101.533333,
+    "preview_frame": 179,
+    "preview": "previews/10_0179.jpg",
+    "models": [
+      "exports/drum_meshes/percussion.glb"
+    ],
+    "data": [
+      "exports/02_percussion/trajectory.npz",
+      "exports/02_percussion/contacts.csv",
+      "exports/02_percussion/frames.csv",
+      "exports/02_percussion/loads.npz"
+    ],
+    "case_guide": "cases/02_percussion/README.md"
+  },
+  {
+    "case": "02_percussion",
+    "chapter": "Two-way coupling",
+    "first_frame": 240,
+    "stop_exclusive": 480,
+    "fps": 60,
+    "reel_start_s": 105.533333,
+    "preview_frame": 386,
+    "preview": "previews/11_0386.jpg",
+    "models": [
+      "exports/drum_meshes/percussion.glb"
+    ],
+    "data": [
+      "exports/02_percussion/trajectory.npz",
+      "exports/02_percussion/contacts.csv",
+      "exports/02_percussion/frames.csv",
+      "exports/02_percussion/loads.npz"
+    ],
+    "case_guide": "cases/02_percussion/README.md"
+  },
+  {
+    "case": "02_percussion",
+    "chapter": "Structural modes",
+    "first_frame": 480,
+    "stop_exclusive": 690,
+    "fps": 60,
+    "reel_start_s": 109.533333,
+    "preview_frame": 600,
+    "preview": "previews/12_0600.jpg",
+    "models": [
+      "exports/drum_meshes/percussion.glb"
+    ],
+    "data": [
+      "exports/02_percussion/trajectory.npz",
+      "exports/02_percussion/contacts.csv",
+      "exports/02_percussion/frames.csv",
+      "exports/02_percussion/loads.npz"
+    ],
+    "case_guide": "cases/02_percussion/README.md"
+  },
+  {
+    "case": "02_percussion",
+    "chapter": "Vibration response",
+    "first_frame": 690,
+    "stop_exclusive": 960,
+    "fps": 60,
+    "reel_start_s": 113.033333,
+    "preview_frame": 830,
+    "preview": "previews/13_0830.jpg",
+    "models": [
+      "exports/drum_meshes/percussion.glb"
+    ],
+    "data": [
+      "exports/02_percussion/trajectory.npz",
+      "exports/02_percussion/contacts.csv",
+      "exports/02_percussion/frames.csv",
+      "exports/02_percussion/loads.npz"
+    ],
+    "case_guide": "cases/02_percussion/README.md"
+  },
+  {
+    "case": "02_percussion",
+    "chapter": "Acoustic radiation",
+    "first_frame": 960,
+    "stop_exclusive": 1165,
+    "fps": 60,
+    "reel_start_s": 117.533333,
+    "preview_frame": 1020,
+    "preview": "previews/14_1020.jpg",
+    "models": [
+      "exports/drum_meshes/percussion.glb"
+    ],
+    "data": [
+      "exports/02_percussion/trajectory.npz",
+      "exports/02_percussion/contacts.csv",
+      "exports/02_percussion/frames.csv",
+      "exports/02_percussion/loads.npz"
+    ],
+    "case_guide": "cases/02_percussion/README.md"
+  },
+  {
+    "case": "02_percussion",
+    "chapter": "Hi-hat sequence",
+    "first_frame": 1165,
+    "stop_exclusive": 1440,
+    "fps": 60,
+    "reel_start_s": 120.95,
+    "preview_frame": 1340,
+    "preview": "previews/15_1340.jpg",
+    "models": [
+      "exports/drum_meshes/percussion.glb"
+    ],
+    "data": [
+      "exports/02_percussion/trajectory.npz",
+      "exports/02_percussion/contacts.csv",
+      "exports/02_percussion/frames.csv",
+      "exports/02_percussion/loads.npz"
+    ],
+    "case_guide": "cases/02_percussion/README.md"
+  },
+  {
+    "case": "02_percussion",
+    "chapter": "Resonance decay",
+    "first_frame": 1440,
+    "stop_exclusive": 1680,
+    "fps": 60,
+    "reel_start_s": 125.533333,
+    "preview_frame": 1510,
+    "preview": "previews/16_1510.jpg",
+    "models": [
+      "exports/drum_meshes/percussion.glb"
+    ],
+    "data": [
+      "exports/02_percussion/trajectory.npz",
+      "exports/02_percussion/contacts.csv",
+      "exports/02_percussion/frames.csv",
+      "exports/02_percussion/loads.npz"
+    ],
+    "case_guide": "cases/02_percussion/README.md"
+  },
+  {
+    "case": "03_cable",
+    "chapter": "Trial 1",
+    "first_frame": 0,
+    "stop_exclusive": 304,
+    "fps": 25,
+    "reel_start_s": 129.533333,
+    "preview_frame": 160,
+    "preview": "previews/17_0160.jpg",
+    "models": [],
+    "data": [
+      "exports/03_cable/arm.csv",
+      "exports/03_cable/markers.csv",
+      "exports/03_cable/trace.csv",
+      "exports/03_cable/continuous_control.npz"
+    ],
+    "case_guide": "cases/03_cable/README.md"
+  },
+  {
+    "case": "03_cable",
+    "chapter": "Trial 2",
+    "first_frame": 304,
+    "stop_exclusive": 556,
+    "fps": 25,
+    "reel_start_s": 141.693333,
+    "preview_frame": 412,
+    "preview": "previews/18_0412.jpg",
+    "models": [],
+    "data": [
+      "exports/03_cable/arm.csv",
+      "exports/03_cable/markers.csv",
+      "exports/03_cable/trace.csv",
+      "exports/03_cable/continuous_control.npz"
+    ],
+    "case_guide": "cases/03_cable/README.md"
+  },
+  {
+    "case": "03_cable",
+    "chapter": "Trial 3",
+    "first_frame": 556,
+    "stop_exclusive": 754,
+    "fps": 25,
+    "reel_start_s": 151.773333,
+    "preview_frame": 725,
+    "preview": "previews/19_0725.jpg",
+    "models": [
+      "exports/03_cable/cable_0725.glb"
+    ],
+    "data": [
+      "exports/03_cable/arm.csv",
+      "exports/03_cable/markers.csv",
+      "exports/03_cable/trace.csv",
+      "exports/03_cable/continuous_control.npz"
+    ],
+    "case_guide": "cases/03_cable/README.md"
+  },
+  {
+    "case": "03_cable",
+    "chapter": "Trial 4",
+    "first_frame": 754,
+    "stop_exclusive": 1037,
+    "fps": 25,
+    "reel_start_s": 159.693333,
+    "preview_frame": 911,
+    "preview": "previews/20_0911.jpg",
+    "models": [],
+    "data": [
+      "exports/03_cable/arm.csv",
+      "exports/03_cable/markers.csv",
+      "exports/03_cable/trace.csv",
+      "exports/03_cable/continuous_control.npz"
+    ],
+    "case_guide": "cases/03_cable/README.md"
+  },
+  {
+    "case": "03_cable",
+    "chapter": "Trial 5",
+    "first_frame": 1037,
+    "stop_exclusive": 1281,
+    "fps": 25,
+    "reel_start_s": 171.013333,
+    "preview_frame": 1148,
+    "preview": "previews/21_1148.jpg",
+    "models": [],
+    "data": [
+      "exports/03_cable/arm.csv",
+      "exports/03_cable/markers.csv",
+      "exports/03_cable/trace.csv",
+      "exports/03_cable/continuous_control.npz"
+    ],
+    "case_guide": "cases/03_cable/README.md"
+  },
+  {
+    "case": "03_cable",
+    "chapter": "Trial 6",
+    "first_frame": 1281,
+    "stop_exclusive": 1449,
+    "fps": 25,
+    "reel_start_s": 180.773333,
+    "preview_frame": 1360,
+    "preview": "previews/22_1360.jpg",
+    "models": [],
+    "data": [
+      "exports/03_cable/arm.csv",
+      "exports/03_cable/markers.csv",
+      "exports/03_cable/trace.csv",
+      "exports/03_cable/continuous_control.npz"
+    ],
+    "case_guide": "cases/03_cable/README.md"
+  },
+  {
+    "case": "03_cable",
+    "chapter": "Trial 7",
+    "first_frame": 1449,
+    "stop_exclusive": 1650,
+    "fps": 25,
+    "reel_start_s": 187.493333,
+    "preview_frame": 1541,
+    "preview": "previews/23_1541.jpg",
+    "models": [],
+    "data": [
+      "exports/03_cable/arm.csv",
+      "exports/03_cable/markers.csv",
+      "exports/03_cable/trace.csv",
+      "exports/03_cable/continuous_control.npz"
+    ],
+    "case_guide": "cases/03_cable/README.md"
+  }
+]

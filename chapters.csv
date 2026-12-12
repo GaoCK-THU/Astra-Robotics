@@ -1,0 +1,24 @@
+file,chapter,start_frame,end_frame_exclusive,fps,start_seconds,end_seconds
+01-Manipulation.mp4,Travel bag,0,523,30,0.000000,17.433333
+01-Manipulation.mp4,Bottle opening and pouring,523,1400,30,17.433333,46.666667
+01-Manipulation.mp4,Gantry service loop,1400,1616,30,46.666667,53.866667
+01-Manipulation.mp4,Cable routing,1616,1862,30,53.866667,62.066667
+01-Manipulation.mp4,Carbon-fiber cloth,1862,2069,30,62.066667,68.966667
+01-Manipulation.mp4,O-ring installation,2069,2226,30,68.966667,74.200000
+01-Manipulation.mp4,Coolant hose,2226,2373,30,74.200000,79.100000
+01-Manipulation.mp4,Flat cable insertion,2373,2528,30,79.100000,84.266667
+01-Manipulation.mp4,Zip-seal bag,2528,2806,30,84.266667,93.533333
+02-Percussion.mp4,Contact excitation,0,240,60,0.000000,4.000000
+02-Percussion.mp4,Two-way coupling,240,480,60,4.000000,8.000000
+02-Percussion.mp4,Structural modes,480,690,60,8.000000,11.500000
+02-Percussion.mp4,Vibration response,690,960,60,11.500000,16.000000
+02-Percussion.mp4,Acoustic radiation,960,1165,60,16.000000,19.416667
+02-Percussion.mp4,Hi-hat sequence,1165,1440,60,19.416667,24.000000
+02-Percussion.mp4,Resonance decay,1440,1680,60,24.000000,28.000000
+03-Cable-Calibration.mp4,Trial 1,0,304,25,0.000000,12.160000
+03-Cable-Calibration.mp4,Trial 2,304,556,25,12.160000,22.240000
+03-Cable-Calibration.mp4,Trial 3,556,754,25,22.240000,30.160000
+03-Cable-Calibration.mp4,Trial 4,754,1037,25,30.160000,41.480000
+03-Cable-Calibration.mp4,Trial 5,1037,1281,25,41.480000,51.240000
+03-Cable-Calibration.mp4,Trial 6,1281,1449,25,51.240000,57.960000
+03-Cable-Calibration.mp4,Trial 7,1449,1650,25,57.960000,66.000000

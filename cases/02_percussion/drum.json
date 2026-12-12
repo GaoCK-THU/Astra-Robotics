@@ -1,0 +1,170 @@
+[
+  {
+    "t": 2.847,
+    "flux": 57.57,
+    "bassRatio": 1.717,
+    "R": "ride",
+    "L": "snare",
+    "kick": true
+  },
+  {
+    "t": 5.166,
+    "flux": 60.84,
+    "bassRatio": 1.501,
+    "R": "ride",
+    "L": "snare",
+    "kick": true
+  },
+  {
+    "t": 5.692,
+    "flux": 48.11,
+    "bassRatio": 1.756,
+    "R": "ride",
+    "L": "snare",
+    "kick": true
+  },
+  {
+    "t": 6.963,
+    "flux": 54.76,
+    "bassRatio": 1.448,
+    "R": "ride",
+    "L": "snare",
+    "kick": true
+  },
+  {
+    "t": 9.311,
+    "flux": 59.57,
+    "bassRatio": 1.401,
+    "R": "ride",
+    "L": "snare",
+    "kick": true
+  },
+  {
+    "t": 9.839,
+    "flux": 50.5,
+    "bassRatio": 2.023,
+    "R": "ride",
+    "L": "snare",
+    "kick": true
+  },
+  {
+    "t": 11.096,
+    "flux": 53.29,
+    "bassRatio": 1.336,
+    "R": "ride",
+    "L": "snare",
+    "kick": true
+  },
+  {
+    "t": 13.447,
+    "flux": 57.62,
+    "bassRatio": 1.504,
+    "R": "ride",
+    "L": "snare",
+    "kick": true
+  },
+  {
+    "t": 13.961,
+    "flux": 45.81,
+    "bassRatio": 1.584,
+    "R": "ride",
+    "L": "snare",
+    "kick": true
+  },
+  {
+    "t": 15.221,
+    "flux": 51.46,
+    "bassRatio": 1.593,
+    "R": "ride",
+    "L": "snare",
+    "kick": true
+  },
+  {
+    "t": 17.578,
+    "flux": 33.52,
+    "bassRatio": 1.114,
+    "R": "ride",
+    "L": "snare",
+    "kick": true
+  },
+  {
+    "t": 18.097,
+    "flux": 27.98,
+    "bassRatio": 1.173,
+    "R": "ride",
+    "L": "snare",
+    "kick": true
+  },
+  {
+    "t": 18.605,
+    "flux": 52.83,
+    "bassRatio": 0.752,
+    "R": "floor",
+    "L": "snare",
+    "kick": false
+  },
+  {
+    "t": 18.86,
+    "flux": 61.8,
+    "bassRatio": 0.74,
+    "R": "floor",
+    "L": "snare",
+    "kick": false
+  },
+  {
+    "t": 19.122,
+    "flux": 72.39,
+    "bassRatio": 0.515,
+    "R": "floor",
+    "L": "snare",
+    "kick": false
+  },
+  {
+    "t": 19.374,
+    "flux": 15.94,
+    "bassRatio": 1.791,
+    "R": null,
+    "L": null,
+    "kick": true
+  },
+  {
+    "t": 19.894,
+    "flux": 31.57,
+    "bassRatio": 0.249,
+    "R": "snare",
+    "L": "hat",
+    "kick": false
+  },
+  {
+    "t": 20.41,
+    "flux": 17.71,
+    "bassRatio": 1.281,
+    "R": null,
+    "L": null,
+    "kick": true
+  },
+  {
+    "t": 20.921,
+    "flux": 33.0,
+    "bassRatio": 0.323,
+    "R": "snare",
+    "L": "hat",
+    "kick": false
+  },
+  {
+    "t": 21.429,
+    "flux": 16.88,
+    "bassRatio": 1.248,
+    "R": null,
+    "L": null,
+    "kick": true
+  },
+  {
+    "t": 21.949,
+    "flux": 34.51,
+    "bassRatio": 0.281,
+    "R": "snare",
+    "L": "hat",
+    "kick": false
+  }
+]

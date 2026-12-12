@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Model inspector · Astra Robotics</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#09121b;color:#e8f2fa;font:15px/1.5 system-ui,sans-serif;height:100dvh;display:flex;flex-direction:column}
+header,footer,nav{display:flex;align-items:center;gap:16px;padding:16px clamp(14px,4vw,64px);flex-wrap:wrap}
+header{border-bottom:1px solid #243646}a{color:#74f2d7;text-decoration:none}a:hover{text-decoration:underline}
+strong{font-weight:550}header strong{border-left:1px solid #365163;padding-left:16px}
+button{font:600 14px system-ui;color:#09121b;background:#e4faf7;border:1px solid transparent;border-radius:9px;padding:10px 18px;cursor:pointer}
+button:hover{background:#74f2d7}header button{margin-left:auto}button.dark{color:#ecf6fc;background:#10202c;border-color:#355264}button.dark:hover{border-color:#74f2d7}
+main{position:relative;flex:1;min-height:220px;background:radial-gradient(ellipse,#162f41bb,transparent 68%),radial-gradient(#243442 0.85px,transparent 1px) center/26px 26px}
+main.over{outline:2px dashed #74f2d7;outline-offset:-8px}
+canvas{position:absolute;width:100%;height:100%;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
+section{position:absolute;inset:0;display:grid;place-content:center;text-align:center;pointer-events:none;padding:10px}
+svg{margin:auto;color:#74f2d7}h1{font-weight:510;font-size:clamp(25px,4vw,44px);letter-spacing:-.045em;margin:14px 0 3px}
+p,small,footer,output{color:#a6bfd0;margin:0;font-size:14px}small{margin-top:14px}
+footer{border-top:1px solid #243646;justify-content:space-between}#name{color:#e8f2fa;overflow-wrap:anywhere}
+nav{background:#0e1c28}input{flex:1;accent-color:#74f2d7;min-width:80px}output{font-variant-numeric:tabular-nums}
+[hidden]{display:none!important}#error{position:absolute;bottom:12px;left:4%;color:#ffc6a8}
+@media(max-width:620px){header strong{display:none}header,footer,nav{gap:8px;padding:12px}button{padding:9px 12px}footer{font-size:12px}}
+</style>
+<header><a href="index.html">← Astra Robotics</a><strong>Model inspector</strong>
+<button id="open">Open GLB</button><input id="file" hidden type="file" accept=".glb">
+<button class="dark" id="reset" hidden>Reset view</button></header>
+<main>
+<canvas aria-label="3D model"></canvas>
+<section>
+<svg width="76" height="82" viewBox="0 0 76 82" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linejoin="round"><path d="M38 3 71 22V60L38 79 5 60V22Z M5 22 38 41 71 22 M38 41V79"/><path opacity=".45" stroke-dasharray="4 4" d="M38 3V41 M5 60 38 41 71 60"/></svg>
+<h1>Drop a GLB model here</h1>
+<p>Choose a model from the exports folder.</p>
+<small>Files stay on this device.</small>
+</section><p id="error" role="alert"></p>
+</main>
+<nav hidden><button class="dark" id="play">Play</button><input aria-label="Animation time" type="range" id="time" min="0" step=".001" value="0"><output></output></nav>
+<footer><strong id="name">Offline · WebGL 2</strong><span id="stats"></span><span>Drag to orbit · Scroll to zoom</span></footer>
+<script>
+'use strict'
+const $=s=>document.querySelector(s), canvas=$('canvas'), gl=canvas.getContext('webgl2',{alpha:true,antialias:true})
+const error=$('#error'),file=$('#file'),timeline=$('#time')
+if(!gl){error.textContent='Enable WebGL 2 in this browser to inspect models.';throw Error('WebGL 2 unavailable')}
+const program=gl.createProgram()
+function shader(type,source){
+  const s=gl.createShader(type)
+  gl.shaderSource(s,'#version 300 es\n'+source);gl.compileShader(s)
+  if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s))
+  gl.attachShader(program,s)
+}
+shader(gl.VERTEX_SHADER,`
+layout(location=0) in vec3 position;
+layout(location=1) in vec3 normal;
+layout(location=2) in vec3 color;
+uniform mat4 world;
+uniform mat3 view;
+uniform vec3 center,scale;
+out vec3 n,c;
+void main(){
+  vec3 p=view*((world*vec4(position,1.)).xyz-center);
+  gl_Position=vec4(p*scale,1.);
+  n=view*transpose(inverse(mat3(world)))*normal;
+  c=color;
+}`)
+shader(gl.FRAGMENT_SHADER,`
+precision highp float;
+uniform vec4 tint;
+in vec3 n,c;
+out vec4 pixel;
+void main(){
+  vec3 N=normalize(n);
+  if(N.z<0.) N=-N;
+  float key=max(0.,dot(N,normalize(vec3(-.6,.9,.55))));
+  float rim=pow(1.-abs(N.z),3.);
+  float spec=pow(max(0.,dot(N,normalize(vec3(-.35,.4,1.)))),38.);
+  vec3 rgb=c*tint.rgb*(.43+.76*key)+vec3(.085,.14,.17)*rim+vec3(.16)*spec;
+  pixel=vec4(pow(max(rgb,vec3(0.)),vec3(.4545)),tint.a);
+}`)
+gl.linkProgram(program);gl.useProgram(program)
+const U=Object.fromEntries(['world','view','center','scale','tint'].map(k=>[k,gl.getUniformLocation(program,k)]))
+gl.enable(gl.DEPTH_TEST);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA)
+gl.vertexAttrib3f(2,1,1,1)
+let model,yaw,pitch,zoom,playing=false,previous=0,serial=0
+function matrix({matrix,translation:[a,b,c]=[0,0,0],rotation:[x,y,z,w]=[0,0,0,1],scale:[i,j,k]=[1,1,1]}){
+ return matrix||[(1-2*y*y-2*z*z)*i,2*(x*y+z*w)*i,2*(x*z-y*w)*i,0,
+  2*(x*y-z*w)*j,(1-2*x*x-2*z*z)*j,2*(y*z+x*w)*j,0,
+  2*(x*z+y*w)*k,2*(y*z-x*w)*k,(1-2*x*x-2*y*y)*k,0,a,b,c,1]
+}
+function mul(a,b){
+ const m=[]
+ for(let j=0;j<16;j+=4)for(let i=0;i<4;i++)
+  m.push(a[i]*b[j]+a[i+4]*b[j+1]+a[i+8]*b[j+2]+a[i+12]*b[j+3])
+ return m
+}
+function parse(bytes){
+ const v=new DataView(bytes),u=i=>v.getUint32(i,true),offset=u(12)+28
+ if(u(0)!==0x46546c67||u(4)!==2||u(8)!==bytes.byteLength||u(offset-4)!==0x004e4942)throw Error()
+ const doc=JSON.parse(new TextDecoder().decode(new Uint8Array(bytes,20,u(12))))
+ const buffers=[],vaos=[],list=[],items=[],seen=new Set()
+ const dispose=()=>{vaos.forEach(a=>gl.deleteVertexArray(a));buffers.forEach(a=>gl.deleteBuffer(a))}
+ function data(index){
+  const a=doc.accessors[index],b=doc.bufferViews[a.bufferView]
+  if(b.byteStride||b.buffer||a.sparse)throw Error()
+  const Type=({5123:Uint16Array,5125:Uint32Array,5126:Float32Array})[a.componentType]
+  return new Type(bytes,offset+(a.byteOffset||0)+(b.byteOffset||0),a.count*({SCALAR:1,VEC3:3,VEC4:4})[a.type])
+ }
+ function bind(target,array){
+  const b=gl.createBuffer();buffers.push(b);gl.bindBuffer(target,b);gl.bufferData(target,array,gl.STATIC_DRAW)
+ }
+ try{
+ const meshes=doc.meshes.map(m=>m.primitives.map(p=>{
+  const vao=gl.createVertexArray();vaos.push(vao);gl.bindVertexArray(vao)
+  const attrs=p.attributes,positions=data(attrs.POSITION),idx=data(p.indices)
+  if((p.mode??4)!==4||idx.length%3||idx.some(i=>i>=positions.length/3))throw Error()
+  for(const [i,k] of ['POSITION','NORMAL','COLOR_0'].entries()){
+   if(i===2&&attrs[k]==null)continue
+   const a=data(attrs[k])
+   if(!(a instanceof Float32Array)||a.length!==positions.length)throw Error()
+   bind(gl.ARRAY_BUFFER,a);gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,3,gl.FLOAT,false,0,0)
+  }
+  bind(gl.ELEMENT_ARRAY_BUFFER,idx)
+  const tint=doc.materials?.[p.material]?.pbrMetallicRoughness?.baseColorFactor||[1,1,1,1]
+  return {vao,tint,positions,count:idx.length,type:doc.accessors[p.indices].componentType}
+ }))
+ const low=[Infinity,Infinity,Infinity],high=low.map(x=>-x)
+ function visit(id,parent){
+  if(seen.has(id))throw Error()
+  seen.add(id)
+  const obj=doc.nodes[id],node={obj,parent,world:mul(parent.world,matrix(obj))}
+  list.push(node)
+  for(const p of meshes[obj.mesh]||[]){
+   items.push({p,node})
+   const a=p.positions,m=node.world
+   for(let i=0;i<a.length;i+=3)for(let j=0;j<3;j++){
+    const x=m[j]*a[i]+m[4+j]*a[i+1]+m[8+j]*a[i+2]+m[12+j]
+    low[j]=Math.min(low[j],x);high[j]=Math.max(high[j],x)
+   }
+  }
+  for(const child of obj.children||[])visit(child,node)
+ }
+ for(const id of doc.scenes[doc.scene||0].nodes)visit(id,{world:matrix({})})
+ const center=low.map((x,i)=>(x+high[i])/2),radius=.5*Math.hypot(...low.map((x,i)=>x-high[i]))
+ if(!(radius>0&&isFinite(radius)))throw Error()
+ items.sort((a,b)=>b.p.tint[3]-a.p.tint[3])
+ const clip=doc.animations?.[0]
+ const tracks=(clip?.channels||[]).map(({target,sampler})=>{
+  const path=target.path,s=clip.samplers[sampler]
+  if(!['translation','rotation'].includes(path)||s.interpolation!=='LINEAR')throw Error()
+  return {path,obj:doc.nodes[target.node],t:data(s.input),v:data(s.output)}
+ })
+ return {items,list,tracks,center,radius,dispose,duration:tracks[0]?.t.at(-1)||0}
+ }catch(e){dispose();throw e}
+}
+function draw(){
+ if(!model)return
+ const {items,list,tracks,center,radius}=model
+ const time=Number(timeline.value)
+ if(tracks.length){
+  for(const {path,obj,t,v} of tracks){
+   const n=path==='rotation'?4:3,i=Math.min(t.length-2,Math.floor(time*(t.length-1)/t.at(-1)))
+   const f=(time-t[i])/(t[i+1]-t[i]),a=[]
+   for(let j=0;j<n;j++)a.push(v[i*n+j]*(1-f)+v[(i+1)*n+j]*f)
+   const norm=n===4?Math.hypot(...a):1
+   obj[path]=a.map(x=>x/norm)
+  }
+  for(const node of list)node.world=mul(node.parent.world,matrix(node.obj))
+  $('output').textContent=time.toFixed(2)+' / '+model.duration.toFixed(2)+' s'
+ }
+ const w=canvas.width,h=canvas.height,s=Math.min(w,h)*zoom/radius
+ const a=Math.cos(yaw),b=Math.sin(yaw),c=Math.cos(pitch),d=Math.sin(pitch)
+ gl.viewport(0,0,w,h);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT)
+ gl.uniformMatrix3fv(U.view,false,[a,-b*d,b*c,0,c,d,-b,-a*d,a*c])
+ gl.uniform3fv(U.center,center);gl.uniform3f(U.scale,s/w,s/h,-.4/radius)
+ let alpha=false
+ for(const {p,node} of items){
+  if(!alpha&&p.tint[3]<1){alpha=true;gl.enable(gl.BLEND);gl.depthMask(false)}
+  gl.uniformMatrix4fv(U.world,false,node.world);gl.uniform4fv(U.tint,p.tint)
+  gl.bindVertexArray(p.vao);gl.drawElements(gl.TRIANGLES,p.count,p.type,0)
+ }
+ gl.disable(gl.BLEND);gl.depthMask(true)
+}
+function reset(){yaw=.57;pitch=.37;zoom=1.08;draw()}
+function pause(){playing=false;$('#play').textContent='Play'}
+function tick(now){
+ if(!playing)return
+ timeline.value=(Number(timeline.value)+(now-previous)/1000)%model.duration
+ previous=now;draw();requestAnimationFrame(tick)
+}
+$('#play').onclick=()=>{
+ if(playing)return pause()
+ playing=true;previous=performance.now();$('#play').textContent='Pause';requestAnimationFrame(tick)
+}
+timeline.oninput=()=>{pause();draw()}
+async function load(f){
+ if(!f)return
+ const request=++serial
+ pause();error.textContent=''
+ try{
+  const bytes=await f.arrayBuffer()
+  if(request!==serial)return
+  const next=parse(bytes)
+  model?.dispose();model=next
+  $('section').hidden=true;$('#reset').hidden=false
+  $('nav').hidden=!model.duration;timeline.max=model.duration;timeline.value=0
+  $('#name').textContent=f.name
+  $('#stats').textContent=model.items.reduce((s,i)=>s+i.p.count/3,0).toLocaleString('en-US')+' triangles'
+  reset()
+ }catch(e){error.textContent='Cannot read this model. Choose an exported GLB from this collection.'}
+}
+$('#open').onclick=()=>file.click()
+file.onchange=()=>{load(file.files[0]);file.value=''}
+$('#reset').onclick=reset
+window.ondragover=e=>{e.preventDefault();$('main').classList.add('over')}
+window.ondragleave=()=>$('main').classList.remove('over')
+window.ondrop=e=>{e.preventDefault();$('main').classList.remove('over');load(e.dataTransfer.files[0])}
+let last
+canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);last=e}
+canvas.onpointermove=e=>{
+ if(!last||last.pointerId!==e.pointerId)return
+ yaw-=(e.clientX-last.clientX)*.009;pitch=Math.min(1.56,Math.max(-1.56,pitch+(e.clientY-last.clientY)*.009))
+ last=e;draw()
+}
+canvas.onlostpointercapture=()=>last=null
+canvas.onwheel=e=>{e.preventDefault();zoom=Math.max(.15,Math.min(12,zoom*Math.exp(-.0015*e.deltaY)));draw()}
+new ResizeObserver(()=>{
+ const ratio=Math.min(2,devicePixelRatio)
+ canvas.width=canvas.clientWidth*ratio;canvas.height=canvas.clientHeight*ratio;draw()
+}).observe(canvas)
+</script>
+</html>

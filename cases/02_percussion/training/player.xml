@@ -1,0 +1,23 @@
+<mujoco model="Percussion"><compiler angle="radian"/><option timestep=".002" gravity="0 -9.81 0" integrator="implicitfast" solver="Newton" iterations="12" cone="elliptic"/><default><joint armature=".008" damping=".12"/><geom type="capsule" contype="0" conaffinity="0" rgba=".8 .87 .92 1" friction=".35 .002 .0001" solref=".004 .84"/></default><worldbody><geom type="cylinder" name="ride" zaxis="0 1 0" size="0.213 .008" pos="-0.508 0.966 0.207" contype="2" conaffinity="1" rgba=".21 .44 .46 1"/><geom type="cylinder" name="snare" zaxis="0 1 0" size="0.163 .008" pos="0 0.671 -0.003" contype="2" conaffinity="1" rgba=".21 .44 .46 1"/><geom type="cylinder" name="floor" zaxis="0 1 0" size="0.184 .008" pos="-0.475 0.6839999999999999 -0.069" contype="2" conaffinity="1" rgba=".21 .44 .46 1"/><geom type="cylinder" name="hat" zaxis="0 1 0" size="0.174 .008" pos="0.498 0.841 0.018" contype="2" conaffinity="1" rgba=".21 .44 .46 1"/><geom name="kick" type="cylinder" size=".293 .008" pos="0 .313 .225" contype="4" conaffinity="8"/>
+<body name="trunk" pos="0 .603 -.461"><joint name="waist" type="ball" armature=".08" damping="1.1"/>
+<geom size=".111" fromto="0 .04 0 0 .35 0" mass="8.8"/>
+<geom type="sphere" size=".091" pos="0 .538 0" mass="1.3"/><body name="upperR" pos="-0.186 .377 0"><joint name="shoulderR" type="ball" armature=".021" damping=".26"/>
+ <geom size=".045" fromto="0 0 0 0 .276 0" mass="1.25"/>
+ <body name="foreR" pos="0 .276 0"><joint name="elbowR" axis="1 0 0" range=".02 2.93"/>
+ <geom size=".037" fromto="0 0 0 0 .301 0" mass=".84"/>
+ <body name="handR" pos="0 .301 0"><joint name="wristR" type="ball" armature=".0026" damping=".041"/>
+ <geom type="sphere" size=".039" mass=".296"/>
+ <geom size=".007" fromto="0 -.096 0 0 .265 0" mass=".048" rgba=".84 .55 .28 1"/>
+ <geom type="sphere" name="tipR" pos="0 .271 0" size=".013" mass=".008" contype="1" conaffinity="2"/>
+ </body></body></body><body name="upperL" pos="0.186 .377 0"><joint name="shoulderL" type="ball" armature=".021" damping=".26"/>
+ <geom size=".045" fromto="0 0 0 0 .276 0" mass="1.25"/>
+ <body name="foreL" pos="0 .276 0"><joint name="elbowL" axis="1 0 0" range=".02 2.93"/>
+ <geom size=".037" fromto="0 0 0 0 .301 0" mass=".84"/>
+ <body name="handL" pos="0 .301 0"><joint name="wristL" type="ball" armature=".0026" damping=".041"/>
+ <geom type="sphere" size=".039" mass=".296"/>
+ <geom size=".007" fromto="0 -.096 0 0 .265 0" mass=".048" rgba=".84 .55 .28 1"/>
+ <geom type="sphere" name="tipL" pos="0 .271 0" size=".013" mass=".008" contype="1" conaffinity="2"/>
+ </body></body></body></body><body name="pedal" pos="-.132 .121 .196"><joint name="foot" axis="1 0 0" armature=".006" damping=".05"/>
+<geom size=".005" mass=".074" fromto="0 0 0 0 .217 0"/>
+<geom name="mallet" type="sphere" size=".025" pos="0 .217 0" mass=".043" contype="8" conaffinity="4"/>
+</body></worldbody></mujoco>
